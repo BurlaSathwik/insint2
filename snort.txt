@@ -1,0 +1,9 @@
+sudo mkdir -p /etc/snort/rules
+sudo touch /etc/snort/rules/local.rules
+sudo nano /etc/snort/rules/local.rules
+alert icmp any any -> any any (msg:"Ping detected"; sid:1000001;)
+press ctrl+o
+press enter
+press ctrl+x
+sudo snort -A console -q -c /etc/snort/snort.conf -i lo
+new terminal:ping localhost

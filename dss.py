@@ -1,0 +1,15 @@
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import hashes
+
+# Generate RSA keys
+private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+public_key = private_key.public_key()
+
+# Message to sign
+message = b"Digital Signature Example"
+
+# Sign the message (using simpler PKCS1v15 padding)
+signature = private_key.sign(message, padding.PKCS1v15(), hashes.SHA256())
+
+# Verify the signature
+public_key.verify(signature, message, padding.PKCS1v15(), hashes.SHA256())
