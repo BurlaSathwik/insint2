@@ -1,0 +1,9 @@
+p=23
+g=5
+xa=5
+xb=7
+ya=pow(g,xa,p)
+yb=pow(g,xb,p)
+sa=pow(yb,xa,p)
+sb=pow(ya,xb,p)
+print(ya,yb,sa,sb)
